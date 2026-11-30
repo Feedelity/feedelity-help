@@ -1,39 +1,35 @@
-import { CASE, HEADING, WIZARD, CHECKLIST } from "./common.mjs"
+import { CASE, HEADING, AUTH_CARD, CHECKLIST } from "./common.mjs"
 
 export default [
 
   // --- Getting started -----------------------------------------------------------------
   {
     out: "images/getting-started/create-account/signup.png",
-    url: "/signup", loggedOut: true, ready: "input[type=email]",
-    zoom: { target: [HEADING, "form", "button:has-text('Microsoft')"], padding: 48 },
+    url: "/signup", loggedOut: true, ready: "button:has-text('Sign up with email')",
+    zoom: { target: AUTH_CARD, padding: 48 },
   },
   {
     out: "images/getting-started/create-account/login.png",
     url: "/login", loggedOut: true, ready: "input[type=password]",
-    zoom: { target: [HEADING, "form", "button:has-text('Microsoft')"], padding: 48 },
+    zoom: { target: AUTH_CARD, padding: 48 },
     highlight: "a[href$='/forgot']",
   },
   {
     out: "images/getting-started/create-account/forgot.png",
     url: "/forgot", loggedOut: true, ready: "input[type=email]",
-    zoom: { target: [HEADING, "form"], padding: 48 },
+    zoom: { target: AUTH_CARD, padding: 48 },
   },
   {
-    out: "images/getting-started/create-organization/business-type.png",
-    url: "/organizations/new", ready: "text=What kind of business do you run?",
-    zoom: { target: WIZARD, padding: 32 },
-  },
-  {
-    out: "images/getting-started/create-organization/brand-name.png",
-    url: "/organizations/new", ready: "text=What kind of business do you run?",
+    // Filled with example values; Create organization is never pressed.
+    out: "images/getting-started/create-organization/form.png",
+    url: "/organizations/new", ready: "text=Create your organization",
     steps: async (page, { click }) => {
+      await page.getByLabel("Organization name").fill("Burger Bros.")
       await click(page.getByRole("button", { name: "Restaurant" }))
-      await page.getByText("How many locations do you operate?").waitFor()
-      await click(page.locator("button").filter({ hasText: /\d/ }).first())
-      await page.getByPlaceholder("Burger Bros.").fill("Burger Bros.")
+      await click(page.getByRole("button", { name: "2-5" }))
+      await page.evaluate(() => document.activeElement?.blur())
     },
-    zoom: { target: WIZARD, padding: 32 },
+    zoom: { target: AUTH_CARD, padding: 32 },
   },
   {
     out: "images/getting-started/checklist/sidebar-item.png",
@@ -59,6 +55,6 @@ export default [
       await page.locator("[role=dialog]").waitFor()
     },
     zoom: { target: "[role=dialog]", padding: 4 },
-    highlight: "[role=dialog] .cursor-pointer:has-text('Google Business Profile')",
+    highlight: "[role=dialog] .cursor-pointer:has(h4:text-is('Google'))",
   },
 ]

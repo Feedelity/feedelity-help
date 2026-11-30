@@ -43,17 +43,23 @@
         "pages": [
           "integrations/how-integrations-work",
           "integrations/manage",
-          "integrations/deliveroo",
-          "integrations/facebook",
-          "integrations/google",
-          "integrations/instagram",
-          "integrations/just-eat",
-          "integrations/just-eat-partner-hub-uk",
-          "integrations/leat",
-          "integrations/outlook",
-          "integrations/tripadvisor",
-          "integrations/uber-eats",
-          "integrations/zenchef"
+          {
+            "group": "Platforms",
+            "expanded": false,
+            "pages": [
+              "integrations/deliveroo",
+              "integrations/facebook",
+              "integrations/google",
+              "integrations/instagram",
+              "integrations/just-eat",
+              "integrations/just-eat-partner-hub-uk",
+              "integrations/leat",
+              "integrations/outlook",
+              "integrations/tripadvisor",
+              "integrations/uber-eats",
+              "integrations/zenchef"
+            ]
+          }
         ]
       },
       {

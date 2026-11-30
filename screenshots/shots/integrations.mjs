@@ -2,14 +2,14 @@
 // Account ids are looked up at runtime by clicking the platform's row on /settings/integrations.
 
 const LIST = "/settings/integrations"
-const ROWS = "table tbody tr" // the Connected status dot pulses forever, so the default ready check never passes
+const ROWS = "div.col-span-3.grid-cols-subgrid" // account rows; the Connected status dot pulses forever, so the default ready check never passes
 const HEADER = "[data-slot=integration-header]"
 const CONTENT = "[data-slot=integration-content]"
 const SETUP_ZOOM = { target: [HEADER, CONTENT], padding: 48 }
 
 // Open an account's detail page from the list; returns its id.
 const openAccount = async (page, click, platform) => {
-  await click(page.locator(ROWS, { hasText: platform }).first().locator("td").first())
+  await click(page.locator(ROWS, { hasText: platform }).first().locator("[data-slot=item-title]"))
   await page.waitForURL(/\/settings\/integrations\/\d+$/)
   await page.getByText("Inbox automation").waitFor()
   return page.url().split("/").pop()
@@ -25,6 +25,8 @@ export default [
   {
     out: "images/integrations/how-integrations-work/list.png",
     url: LIST, ready: ROWS,
+    // Hide the account names (" · Jane Doe"); they're real people's Google and Deliveroo logins.
+    steps: (page) => page.locator(`${ROWS} [data-slot=item-title] span`).evaluateAll((names) => names.forEach((name) => name.remove())),
     highlight: "button:has-text('Add integration')",
   },
   {

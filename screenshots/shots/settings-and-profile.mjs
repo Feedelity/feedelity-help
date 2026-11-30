@@ -2,6 +2,7 @@ import { CASE } from "./common.mjs"
 
 // The centered content column of a settings or profile page, without the settings menu.
 const CONTENT = "[data-slot=page-content] div.max-w-3xl"
+const DETAIL = "div.mx-auto.w-full.max-w-3xl" // the content column of a detail page, such as a user
 const ROW = "tbody tr.cursor-pointer"
 const DIALOG = "[role=dialog]"
 const POPOVER = "[data-radix-popper-content-wrapper]"
@@ -11,6 +12,7 @@ const USER_MENU = "[data-sidebar=footer] button[aria-haspopup=menu] >> nth=-1" /
 const openRow = (row, url) => async (page, { click }) => {
   await click(page.locator(row).first())
   await page.waitForURL(url)
+  await page.locator(DETAIL).waitFor()
 }
 // Open the first case in the inbox that has tags.
 const openTaggedCase = async (page, click) => {
@@ -60,7 +62,7 @@ export default [
   {
     out: "images/settings/users/detail.png", url: "/settings/users", ready: ROW,
     steps: openRow(`${ROW}:has-text('Member'):has-text('feedelity.invalid')`, /\/settings\/users\/\d+/),
-    zoom: { target: CONTENT },
+    zoom: { target: DETAIL },
   },
   { out: "images/settings/security/domains.png", url: "/settings/security", ready: ROW, zoom: { target: CONTENT } },
   {

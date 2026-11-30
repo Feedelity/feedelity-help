@@ -12,6 +12,9 @@ const openAgent = async (page, { click }) => {
   await click(page.locator("a[href^='/settings/agents/']").first())
   await page.getByText("Write a test review").waitFor()
 }
+// Keep only the Avocado snippet; the others are the organization's own support scripts.
+const onlyAvocadoSnippet = (page) => page.locator(`${section("Smart snippets")} button:not(:has-text('Avocado')):not(:has-text('Add smart snippet'))`)
+  .evaluateAll((rows) => rows.forEach((row) => row.remove()))
 const SUBMISSIONS = "text=/\\d+ submissions?/"
 const FORMS_LIST = { target: ["h1:has-text('Forms')", "text=New form", "button:has-text('Share')", SUBMISSIONS], padding: 24 }
 
@@ -21,6 +24,7 @@ export default [
   {
     out: "images/automation/agents/list.png",
     url: "/settings/agents", ready: "a[href^='/settings/agents/']",
+    steps: onlyAvocadoSnippet,
     zoom: { target: CONTENT, padding: 8 },
   },
   {
@@ -28,14 +32,6 @@ export default [
     url: "/settings/agents", ready: "a[href^='/settings/agents/']",
     steps: openAgentMenu,
     zoom: { target: ["button:has-text('Add agent')", "[role=menu]"], padding: 12 },
-    highlight: "button:has-text('Add agent')",
-  },
-  {
-    out: "images/automation/agents/generate.png",
-    url: "/settings/agents", ready: "a[href^='/settings/agents/']",
-    steps: openAgentMenu,
-    zoom: { target: ["button:has-text('Add agent')", "[role=menu]"], padding: 12 },
-    highlight: "[role=menuitem]:has-text('Generate from my replies')",
   },
   {
     out: "images/automation/agents/editor.png",
@@ -50,10 +46,26 @@ export default [
     highlight: "button:has-text('Generate reply')",
   },
   {
-    out: "images/automation/agents/snippets.png",
+    out: "images/automation/agents/instruction-condition.png",
     url: "/settings/agents", ready: "a[href^='/settings/agents/']",
-    zoom: { target: section("Smart snippets"), padding: 16 },
-    highlight: "button:has-text('Add smart snippet')",
+    steps: async (page, { click }) => {
+      await openAgent(page, { click })
+      // The editor tour opens on a first visit and covers the page.
+      await page.waitForTimeout(1500)
+      if (await page.getByText("Skip tour").isVisible()) await click(page.getByText("Skip tour"))
+      // Fill in a new instruction with a Rating ≤ 2 condition; the dialog's own Add instruction button is never pressed.
+      await click(page.getByRole("button", { name: "Add instruction" }))
+      const dialog = page.locator(DIALOG)
+      await dialog.waitFor()
+      await dialog.locator("input").first().fill("Complaints")
+      await dialog.locator("textarea").first().fill("Apologize and share the location phone number so the guest can reach us.")
+      await click(dialog.getByRole("button", { name: "Add condition" }))
+      await click(page.getByRole("menuitem", { name: "Rating" }))
+      await click(dialog.getByText("Select rating"))
+      await click(page.locator("[cmdk-item]").nth(1)) // 2 stars
+      await blur(page)
+    },
+    zoom: { target: DIALOG, padding: 4 },
   },
   {
     out: "images/automation/agents/snippet-dialog.png",

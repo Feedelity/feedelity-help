@@ -5,7 +5,7 @@ const GOOGLE_CASE = "/inbox?is_open=true&case_id=472617" // Google review with a
 const URGENT_CASE = "/inbox?is_open=true&case_id=474431" // urgent case
 
 const LIST_HEADER = "div.flex-col.border-b.p-4:has(input[placeholder='Search...'])" // Inbox title, search, Filters, filter bar
-const TABS = "div.grid.grid-cols-3.rounded-md" // Open / Closed / All
+const TABS = "[data-tour=filter-by-status]" // Open / Closed / All
 const DETAILS = "div.flex-1.flex.flex-col.h-full.min-w-0" // the open case, with its sidebar
 const CASE_HEADER = "div.gap-4.border-b.p-4" // customer, actions and tags of the open case
 const ACTIONS = `${CASE_HEADER} div.justify-end.gap-1`
@@ -100,7 +100,7 @@ export default [
     out: "images/inbox/assigning-and-comments/details.png",
     url: GOOGLE_CASE, ready: REPLY,
     zoom: { target: [PROPERTIES, COMMENT_FORM], padding: 16 },
-    highlight: "[role=region] button:has-text('Assign')",
+    highlight: "button:has(span:text-is('Assigned to'))", // reads "Assign" while the case has no assignee
   },
   {
     // Typing a draft is fine; it's never sent. "Improve reply" only opens the menu.
@@ -108,7 +108,7 @@ export default [
     url: GOOGLE_CASE, ready: REPLY,
     steps: async (page, { click }) => {
       await page.locator(`${REPLY} textarea`).fill("Thank you for your review! We're glad you enjoyed your bowl and hope to see you again soon.")
-      await click(page.getByTitle("Improve reply"), { allow: "Improve reply" })
+      await click(page.locator("[data-tour=improve-reply]"), { allow: "Improve" })
       await page.locator("[role=menu]").waitFor()
     },
     zoom: { target: [REPLY, "[role=menu]"], padding: 16 },
