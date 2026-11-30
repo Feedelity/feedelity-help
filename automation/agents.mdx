@@ -1,6 +1,6 @@
 ---
 title: "AI reply agents"
-description: "Configure AI agents that draft replies in your brand's tone of voice, and add smart snippets."
+description: "Configure AI agents that draft replies in your brand's voice with instructions, and add smart snippets."
 ---
 
 An AI reply agent drafts replies in your brand's voice. Your team reviews each draft before sending it. Go to **Settings** > **Agents** to open the page.
@@ -26,21 +26,17 @@ Click **Add agent** and choose how to start:
 
 ### Generate from my replies
 
-Feedelity reads up to 100 recent cases where your team replied to a guest. It uses them to fill in the agent's tone of voice settings. The new agent opens as **Untitled Agent**. Review the settings, give it a name, and click **Save**.
+Feedelity reads up to 100 recent cases where your team replied to a guest. It uses them to write the agent's instructions, such as how to greet guests and sign off. The new agent opens with your organization's name, for example "Burger Bros. Agent". Review the instructions, change what you like, and click **Save**.
 
 <Note>
   You need at least five cases with a reply from your team. If there isn't enough reply history yet, Feedelity opens an empty agent so you can set it up manually.
 </Note>
 
-<Frame>
-  <img src="/images/automation/agents/generate.png" alt="Generate from my replies in the Add agent menu" width="344" />
-</Frame>
-
 ## Agent settings
 
 Click an agent to open its settings. Click **Save** when you're done.
 
-{/* SCREENSHOT: /settings/agents/<agent_id> — agent editor with General, Language, Tone of voice, and Other sections, and the test panel on the right */}
+{/* SCREENSHOT: /settings/agents/<agent_id> — agent editor with General, Language, and Instructions sections, and the test panel on the right */}
 ![The agent editor with its settings and the test panel](/images/automation/agents/editor.png)
 
 ### General
@@ -52,24 +48,48 @@ Click an agent to open its settings. Click **Save** when you're done.
 - **Reply languages**: The languages your agent writes in. Choose **All languages** or select specific ones.
 - **Fallback language**: The language the agent uses when it can't detect the guest's language, or when that language isn't one of your reply languages.
 
-### Tone of voice
+### Instructions
 
-Shape how your replies sound, so they feel like they come from your team.
+Instructions tell your agent how to reply. Each instruction is one rule, such as how to greet guests, which tone to use, or how to sign off. A new organization's agent starts with four instructions: **Tone**, **Greeting**, **Sign-off**, and **Emoji**.
 
-- **Greeting**: How the reply opens. For example: "Always greet the customer by their first name."
-- **Sign-off**: How the reply closes. For example: "Close with 'Best regards, the team'."
-- **Emoji**: Which emojis to use, and when. For example: "Use 😍 🌴 🥐 on positive reviews; none on complaints."
+Each instruction shows its name, its text, and its conditions. The agent reads instructions in the order of the list.
 
-### Other
+To add an instruction:
 
-- **Contact**: Contact details the agent can share with guests, such as your support email address.
-- **Custom instructions**: Extra guidelines the agent always follows. For example: "Never promise refunds; keep replies under 3 sentences."
+<Steps>
+  <Step title="Open the dialog">
+    Click **Add instruction**.
+  </Step>
+  <Step title="Describe the rule">
+    Enter a **Name**, for example "Complaints". Under **Instruction**, write what the agent should do, for example "Apologize and share the location phone number".
+  </Step>
+  <Step title="Add conditions (optional)">
+    Click **Add condition** to use the instruction only for some replies. See [Conditions](#conditions).
+  </Step>
+  <Step title="Add it to the agent">
+    Click **Add instruction**, then click **Save** on the agent.
+  </Step>
+</Steps>
 
-### Instructions with conditions
+<Frame>
+  <img src="/images/automation/agents/instruction-condition.png" alt="The Add instruction dialog with a Complaints instruction and a Rating ≤ 2 stars condition" width="680" />
+</Frame>
 
-Some agents show an **Instructions** section instead of **Tone of voice** and **Other**. Each instruction has a **Name** and an **Instruction** that tells the agent what to do.
+To change an instruction, click it. Or click the **...** menu next to it and choose:
 
-Click **Add condition** to use an instruction only for some replies. You can filter on:
+- **Edit**: Change the name, text, or conditions.
+- **Duplicate**: Add a copy right below it. This is handy for a variant with other conditions.
+- **Delete**: Remove the instruction.
+
+To change the order, drag an instruction by the handle on its left.
+
+<Note>
+  Changes to instructions are only stored when you click **Save** on the agent.
+</Note>
+
+#### Conditions
+
+An instruction without conditions applies to every reply. Click **Add condition** to filter on:
 
 - **Channel**
 - **Rating**
@@ -77,12 +97,13 @@ Click **Add condition** to use an instruction only for some replies. You can fil
 - **Language**
 - **Message**: whether the review has text or not
 
-All conditions must match. An instruction without conditions applies to every reply.
+All conditions must match.
+
+For example, the **Complaints** instruction in the [screenshot above](#instructions) only applies to reviews of two stars or less.
+
+#### What your agent knows
 
 Open **What your agent knows about each message** to see what the agent receives with every message. This includes the guest's name, the location name, email, and phone number, the channel, the message text, and the rating. You can refer to these in your instructions, for example "share the location phone number for complaints".
-
-{/* TODO: confirm how a customer gets the Instructions section. The editor only shows it for agents that already have instructions; there's no button to switch an agent over. */}
-{/* SCREENSHOT: /settings/agents/<agent_id> — Instructions section with one instruction and a Rating condition */}
 
 ### Delete an agent
 
@@ -91,6 +112,10 @@ Open the agent, click the **...** menu, and select **Delete agent**. Replies it 
 ## Test an agent
 
 The panel on the right of the agent settings lets you try the agent before you use it on real guests.
+
+<Frame>
+  <img src="/images/automation/agents/test.png" alt="The test panel with an example review and the Generate reply button" width="425" />
+</Frame>
 
 <Steps>
   <Step title="Write a test review">
@@ -103,19 +128,11 @@ The panel on the right of the agent settings lets you try the agent before you u
 
 The test uses your current settings, including changes you haven't saved yet.
 
-<Frame>
-  <img src="/images/automation/agents/test.png" alt="The test panel with an example review and the Generate reply button" width="425" />
-</Frame>
-
 ## Smart snippets
 
-Smart snippets are facts and policies your AI reply agents can use when they draft replies. The agent only includes a snippet when it's relevant to the guest's feedback. Snippets keep replies accurate and consistent.
+Smart snippets are facts and policies your AI reply agents can use when they draft replies. You find them below your agents on the **Agents** page, as in the screenshot at the top of this page. The agent only includes a snippet when it's relevant to the guest's feedback. Snippets keep replies accurate and consistent.
 
 For example, you don't take reservations, and a guest complains they couldn't book a table. A smart snippet provides the correct information. The reply might say: *"We don't take reservations. We work on a first-come, first-served basis."*
-
-<Frame>
-  <img src="/images/automation/agents/snippets.png" alt="Smart snippets section on the Agents page" width="768" />
-</Frame>
 
 To create a smart snippet:
 
@@ -130,4 +147,4 @@ To edit or delete a snippet, click it. In the dialog, click **Save** or **Delete
   <img src="/images/automation/agents/snippet-dialog.png" alt="Create smart snippet dialog with a name and description" width="680" />
 </Frame>
 
-You can also add a snippet to a draft yourself. In the reply box, click **Improve** and choose **Use Smart Snippet**.
+You can also add a snippet to a draft yourself. In the reply box, click **Improve** and choose **Use smart snippet**.
