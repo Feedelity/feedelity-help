@@ -97,7 +97,7 @@ export default [
   },
 
   // --- Ratings ---
-  { out: "images/analytics/ratings/ratings.png", url: "/analytics/ratings", ready: TABLE_ROW },
+  { out: "images/analytics/ratings/ratings.png", url: "/analytics/ratings", ready: TABLE_ROW, steps: loaded }, // the skeleton rows match TABLE_ROW too
   {
     out: "images/analytics/ratings/compare.png", url: "/analytics/ratings", ready: TABLE_ROW,
     steps: async (page, { click }) => {
