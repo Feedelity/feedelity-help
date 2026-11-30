@@ -1,0 +1,90 @@
+---
+icon: "/images/integrations/logos/opentable.svg"
+title: "OpenTable"
+description: "Connect your OpenTable restaurants by adding the Feedelity user in OpenTable and entering your restaurant id."
+---
+
+Connect OpenTable to bring your OpenTable reviews into the Feedelity inbox. You can reply to them from Feedelity, and every reply is posted publicly on OpenTable.
+
+## Add your restaurants
+
+Feedelity reads your reviews and posts your replies through one shared OpenTable user, `opentable@feedelity.io`. You first give that user access to each restaurant in OpenTable, then enter the restaurant id in Feedelity.
+
+<Warning>
+  Add the Feedelity user to each restaurant individually. A user created for one restaurant has no access to your other restaurants, even within the same group.
+</Warning>
+
+<Steps>
+  <Step title="Add the Feedelity user in OpenTable">
+    In OpenTable, open your restaurant and go to **Accounts** > **User directory** in the sidebar. Click **Create new user**. On **Create a restaurant-level user profile**:
+
+    1. Enter `opentable@feedelity.io` as **Email address**, and `Feedelity` as **First name** and **Last name**.
+    2. Under **Roles and permissions**, select **Marketing** only.
+    3. Click **Create**.
+
+    <Frame>
+      <img src="/images/integrations/opentable/create-user.png" alt="OpenTable Create a restaurant-level user profile page with the Marketing role highlighted" width="720" />
+    </Frame>
+
+    Repeat this for every restaurant you want to connect. Use **Change** at the top of the sidebar to switch to the next restaurant.
+
+    <Note>
+      The **Marketing** role includes **Reviews**, which is all Feedelity needs to read your reviews and post replies. Don't give the Feedelity user **All access**.
+    </Note>
+  </Step>
+  <Step title="Find your restaurant id">
+    The restaurant id is a number, for example `123456`. You can find it in three places in OpenTable:
+
+    - **The sidebar**: open the menu. The id shows at the bottom, as **Restaurant ID #123456**.
+    - **The restaurant switcher**: click **Change** at the top of the sidebar. Every restaurant in the list shows its id on the right.
+    - **The address bar**: the id is the number after `/restaurant/`.
+
+    <CardGroup cols={2}>
+      <Frame caption="The id at the bottom of the sidebar">
+        <img src="/images/integrations/opentable/restaurant-id-sidebar.png" alt="OpenTable sidebar with the restaurant id highlighted at the bottom" width="295" />
+      </Frame>
+      <Frame caption="The ids in the restaurant switcher">
+        <img src="/images/integrations/opentable/restaurant-id-switcher.png" alt="OpenTable restaurant switcher with the restaurant ids highlighted" width="295" />
+      </Frame>
+    </CardGroup>
+
+    ```text
+    https://guestcenter.opentable.com/restaurant/123456/...
+    ```
+
+    <Tip>
+      Copy only the number, without the `#`.
+    </Tip>
+  </Step>
+  <Step title="Choose OpenTable">
+    In Feedelity, go to **Settings** > **Integrations**, click **Add integration**, and choose **OpenTable**.
+  </Step>
+  <Step title="Enter the restaurant id">
+    On **Add your restaurants**, paste the id into **Restaurant id** and click **Continue**.
+  </Step>
+  <Step title="Link your location">
+    On **Link your locations**, pick a location for the restaurant and click **Finish**. To add the next restaurant right away, click **Add another listing** instead.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: /integrations/accounts/{id}/channels/new — the OpenTable "Add your restaurants" page with an id in Restaurant id */}
+
+If Feedelity can't add the restaurant, check that the Feedelity user has been added to that restaurant in OpenTable and that the id is correct.
+
+To add another restaurant later, open your OpenTable integration and click **Add channel**.
+
+## What arrives in the inbox
+
+- Every OpenTable review, including reviews with a rating and no text.
+- The food, service, ambiance and value ratings, shown under the review.
+- Replies you already posted on OpenTable, and answers a guest sends to a private reply. A guest's answer reopens the case.
+
+## Reply to OpenTable reviews
+
+<Warning>
+  Replies from Feedelity are always posted publicly on OpenTable. There is no private reply from Feedelity.
+</Warning>
+
+- A reply can be up to 800 characters.
+- You can reply to reviews that have a rating and no text.
+- A review can have one public reply. You can't edit a reply after you send it.
