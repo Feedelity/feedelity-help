@@ -112,7 +112,7 @@ curl "https://api.feedelity.io/v1/cases?after=2025-01-15T00:00:00Z&limit=50" \
 | Field | Type | Description |
 | --- | --- | --- |
 | `id` | UUID | The case ID. |
-| `source` | string | The channel the case came from: `google`, `facebook`, `instagram`, `tripadvisor`, `deliveroo`, `just_eat`, `uber_eats`, `zenchef`, `outlook`, or `feedelity` (Feedelity forms). |
+| `source` | string | The channel the case came from: `google`, `facebook`, `instagram`, `tripadvisor`, `deliveroo`, `just_eat`, `uber_eats`, `zenchef`, `opentable`, `outlook`, or `feedelity` (Feedelity forms). |
 | `location_id` | UUID or null | The location the case belongs to. Matches `id` from [`GET /v1/locations`](#list-locations). |
 | `rating` | number or null | The customer's rating, for example 1 to 5 stars. |
 | `messages` | array | The messages in the case, newest first. |

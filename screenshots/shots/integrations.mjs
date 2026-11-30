@@ -107,6 +107,14 @@ export default [
     zoom: SETUP_ZOOM,
   },
   {
+    out: "images/integrations/opentable/restaurant-id.png", url: LIST, ready: ROWS,
+    steps: async (page, ctx) => {
+      await channelsNew("OpenTable", "input#rid")(page, ctx)
+      await page.locator("input#rid").fill("123456")
+    },
+    zoom: SETUP_ZOOM,
+  },
+  {
     out: "images/integrations/outlook/add-mailbox.png", url: LIST, ready: ROWS,
     steps: async (page, ctx) => {
       await channelsNew("Outlook", "input#email")(page, ctx)
