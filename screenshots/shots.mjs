@@ -1,6 +1,6 @@
 // Recapture help center screenshots from a running Feedelity web-app.
 //
-//   npm run shots [-- filter]      (reads FEEDELITY_EMAIL, FEEDELITY_PASSWORD, FEEDELITY_ORG_ID, BASE_URL from .env)
+//   npm run shots [-- filter ...]      (reads FEEDELITY_EMAIL, FEEDELITY_PASSWORD, FEEDELITY_ORG_ID, BASE_URL from .env)
 //
 // `filter` only runs shots whose `out` path contains it, e.g. `npm run shots -- getting-started/`.
 import { chromium } from "playwright"
@@ -55,7 +55,7 @@ const click = async (locator, { allow } = {}) => {
   await locator.click()
 }
 
-const filter = process.argv[2] ?? ""
+const filters = process.argv.slice(2) // several filters run every shot that matches any of them
 // ponytail: uses the installed Google Chrome, so no Playwright browser download is needed.
 const browser = await chromium.launch({ channel: "chrome" })
 const newContext = () => browser.newContext({
@@ -106,7 +106,7 @@ const zoomClip = async (page, { target, padding = 32 }) => {
   }
 }
 
-for (const shot of shots.filter((s) => s.out.includes(filter))) {
+for (const shot of shots.filter((s) => !filters.length || filters.some((f) => s.out.includes(f)))) {
   const page = shot.loggedOut ? guestPage : appPage
   try {
     if (!shot.loggedOut) {
@@ -133,6 +133,24 @@ for (const shot of shots.filter((s) => s.out.includes(filter))) {
       const panel = page.locator(CHECKLIST)
       if (await panel.isVisible()) await panel.locator("button.w-6.h-6").nth(1).click()
     }
+    // The dev organization's data names real teammates; keep them out of public screenshots.
+    await page.evaluate(() => {
+      const leaves = (root) => [...root.querySelectorAll("*")].filter((el) => el.children.length === 0)
+      // "Your Google account <name> needs your attention" banners and the Home page's "integration is disconnected" action.
+      for (const el of leaves(document.body).filter((el) => /needs your attention|integration is disconnected/.test(el.textContent))) {
+        const clickable = el.closest("a[href], button, [role=alert]")
+        if (clickable) { clickable.remove(); continue }
+        // A banner: the smallest box around the text that also holds its Reconnect button.
+        let box = el
+        while (box.parentElement && !box.querySelector("button, a[href]") && box.parentElement.getBoundingClientRect().height < 200) box = box.parentElement
+        if (box.querySelector("button, a[href]")) box.remove()
+      }
+      // The assignee next to "Assigned to" reads "Sam".
+      for (const label of leaves(document.body).filter((el) => el.textContent.trim() === "Assigned to")) {
+        const row = label.parentElement?.parentElement
+        for (const el of row ? leaves(row) : []) if (el !== label && el.textContent.trim().length > 1) el.textContent = "Sam"
+      }
+    })
     // Clear hover states, or hover the shot's `hover` target to reveal hover-only buttons.
     if (shot.hover) await page.locator(shot.hover).first().hover()
     else await page.mouse.move(0, 0)
