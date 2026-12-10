@@ -1,39 +1,56 @@
 ---
 icon: "/images/integrations/logos/justeat.svg"
 title: "Just Eat Partner Hub UK"
-description: "Connect your Just Eat restaurants in the United Kingdom to reply to their reviews from Feedelity."
+description: "Connect your Just Eat businesses in the United Kingdom by inviting the Feedelity user in the Partner Hub and entering your Business ID."
 ---
 
 Connect the Just Eat Partner Hub UK to bring the reviews of your restaurants in the United Kingdom into the Feedelity inbox. You can reply to them from Feedelity.
 
 For Just Eat restaurants in other countries, see [Just Eat Takeaway](/integrations/just-eat).
 
-## Connect the Just Eat Partner Hub UK
+## Connect your Just Eat businesses
 
-<Warning>
-  Feedelity can't log in to a Partner Hub account that uses two-step verification. Turn off two-step verification for the login you connect.
-</Warning>
+Feedelity reads your reviews and posts your replies through one shared Partner Hub user, `justeat@feedelity.io`. You first invite that user to your businesses in the Partner Hub, then enter the Business ID of each business in Feedelity.
 
 <Steps>
+  <Step title="Invite the Feedelity user in the Partner Hub">
+    Log in to your [Just Eat Partner Hub](https://partner-hub.just-eat.co.uk/user-management) and invite `justeat@feedelity.io` as a user to each of your businesses.
+  </Step>
+  <Step title="Find your Business ID">
+    The Business ID is a number, for example `123456`. In the Partner Hub, click your business name at the top right.
+
+    <Frame>
+      <img src="/images/integrations/just-eat-partner-hub-uk/business-switcher.png" alt="Partner Hub header with the business name at the top right" width="600" />
+    </Frame>
+
+    The **Switch business** panel opens. Every business in the list shows its Business ID under its name, as **ID: 123456**.
+
+    <Frame>
+      <img src="/images/integrations/just-eat-partner-hub-uk/business-id.png" alt="Partner Hub Switch business panel with the Business ID under the business name" width="474" />
+    </Frame>
+  </Step>
   <Step title="Choose Just Eat Partner Hub UK">
-    Go to **Settings** > **Integrations**, click **Add integration**, and choose **Just Eat Partner Hub UK**.
+    In Feedelity, go to **Settings** > **Integrations**, click **Add integration**, and choose **Just Eat Partner Hub UK**.
   </Step>
-  <Step title="Log in">
-    On **Log in with Just Eat Partner Hub UK**, enter the **Email** and **Password** you use for the Just Eat Partner Hub UK. Click **Continue**.
+  <Step title="Enter the Business ID">
+    On **Connect your Just Eat businesses**, paste the ID into **Business ID** and click **Continue**.
   </Step>
-  <Step title="Select your restaurants">
-    On **Select your restaurants**, select the restaurants you want to manage in Feedelity. Click **Continue**.
-  </Step>
-  <Step title="Link your locations">
-    If a restaurant has no location yet, pick one for each on **Link your locations** and click **Finish**.
+  <Step title="Link your location">
+    On **Link your locations**, pick a location for the business and click **Finish**. To add the next business right away, click **Add another listing** instead.
   </Step>
 </Steps>
 
-{/* SCREENSHOT: /integrations/accounts/new/11 — the "Log in with Just Eat Partner Hub UK" form with the Email and Password fields */}
+{/* SCREENSHOT: /integrations/accounts/{id}/channels/new — the Just Eat Partner Hub UK "Connect your Just Eat businesses" page with an id in Business ID */}
 
-Feedelity brings in the reviews and ratings of these restaurants, and the replies you already posted on the Partner Hub. That includes replies still waiting for Just Eat's approval.
+If Feedelity can't add the business, check that `justeat@feedelity.io` has been invited to that business and that the Business ID is correct.
 
-To add or remove restaurants later, open your Just Eat Partner Hub UK integration under **Settings** > **Integrations**.
+<Note>
+  A business can be connected to only one Feedelity organization.
+</Note>
+
+Feedelity brings in the reviews and ratings of these businesses, and the replies you already posted on the Partner Hub. That includes replies still waiting for Just Eat's approval.
+
+To add another business later, open your Just Eat Partner Hub UK integration under **Settings** > **Integrations** and click **Add channel**.
 
 ## Replying to Just Eat reviews
 
