@@ -4,7 +4,14 @@ title: "Trustpilot"
 description: "Connect Trustpilot with an API application from your own Trustpilot Business account."
 ---
 
-Connect Trustpilot to bring your Trustpilot reviews into the Feedelity inbox. You can reply to them from Feedelity, and every reply is posted publicly on Trustpilot.
+Connect Trustpilot to bring your Trustpilot reviews into the Feedelity inbox. You can reply to your Trustpilot reviews from Feedelity, and every reply is posted publicly on Trustpilot.
+
+## How it works
+
+1. You create an API application in your Trustpilot Business account.
+2. Feedelity uses the API application to read your Trustpilot reviews once a day and to post your replies.
+3. Your business on Trustpilot becomes a listing in Feedelity. If Trustpilot collects reviews for your individual locations, each Trustpilot location becomes its own listing.
+4. You link each listing to a location in Feedelity, so every review arrives under the correct location.
 
 ## Prerequisites
 
@@ -17,7 +24,7 @@ To add the API module to your Trustpilot plan, contact Trustpilot.
 
 ## Connect Trustpilot
 
-You first collect four values in Trustpilot Business: your **Business unit**, **API key**, **Secret** and **User ID**. Then you enter them in Feedelity.
+You collect four values in Trustpilot Business: your **Business unit**, **API key**, **Secret** and **User ID**. Then you enter the four values in Feedelity.
 
 <Steps>
   <Step title="Open the Trustpilot APIs page">
@@ -35,30 +42,30 @@ You first collect four values in Trustpilot Business: your **Business unit**, **
     </Frame>
   </Step>
   <Step title="Copy the business unit, API key and secret">
-    Under **Your applications**, click the arrow next to **Feedelity**. You need three values from it:
+    Under **Your applications**, click the arrow next to **Feedelity**. Copy three values from the Feedelity application:
 
     - **Business unit**: your domain on Trustpilot, for example `yourbusiness.com`.
-    - **API key**: click the copy icon next to it. The key starts with `tpk-`.
-    - **Secret**: click the copy icon next to it. The secret starts with `tps-`.
+    - **API key**: click the copy icon next to the **API key** field. The API key starts with `tpk-`.
+    - **Secret**: click the copy icon next to the **Secret** field. The secret starts with `tps-`.
 
     <Frame>
       <img src="/images/integrations/trustpilot/api-key-secret.png" alt="Trustpilot application details with the Business unit, API key and Secret fields" width="500" />
     </Frame>
 
     <Warning>
-      Treat the secret like a password. Paste it into Feedelity only.
+      Treat the secret like a password. Paste the secret into Feedelity only.
     </Warning>
   </Step>
   <Step title="Find your user ID">
-    Open [My details](https://businessapp.b2b.trustpilot.com/account/settings), or go to **Settings** > **Personal settings** > **My details**. Copy the **User ID** under **Basic info**. It is a code of 24 letters and digits, not your email address.
+    Open [My details](https://businessapp.b2b.trustpilot.com/account/settings), or go to **Settings** > **Personal settings** > **My details**. Copy the **User ID** under **Basic info**. The User ID is a code of 24 letters and digits, not your email address.
 
     <Frame>
       <img src="/images/integrations/trustpilot/user-id.png" alt="Trustpilot My details page with the User ID field under Basic info" width="600" />
     </Frame>
 
-    Replies you send from Feedelity are posted on Trustpilot in the name of this user. To reply in the name of a colleague, ask that colleague for the **User ID** on their own **My details** page.
+    Replies you send from Feedelity are posted on Trustpilot in the name of the Trustpilot user whose User ID you copy. To reply in the name of a colleague, ask the colleague for the **User ID** on the colleague's own **My details** page.
   </Step>
-  <Step title="Choose Trustpilot">
+  <Step title="Choose Trustpilot in Feedelity">
     In Feedelity, go to **Settings** > **Integrations**, click **Add integration**, and choose **Trustpilot**.
   </Step>
   <Step title="Enter your details">
@@ -70,35 +77,35 @@ You first collect four values in Trustpilot Business: your **Business unit**, **
     </Frame>
   </Step>
   <Step title="Select your listings">
-    On **Select your listings**, select the listings you want and click **Continue**.
+    On **Select your listings**, Feedelity shows the listings found in your Trustpilot account:
 
-    - The listing with only your business name receives the reviews that customers leave without choosing a location.
-    - Every other listing is one of your Trustpilot locations. It is named after your business and the location, for example `Your business - Antwerp`.
+    - **One listing with your business name.** The listing with your business name receives the reviews that customers leave for your business without choosing a location.
+    - **One listing for each Trustpilot location.** The listing of a Trustpilot location is named after your business and the location, for example `Your business - Antwerp`, and receives the reviews that customers leave for that location.
+
+    Select the listings you want and click **Continue**. Feedelity does not import the reviews of a listing that you leave unselected.
 
     {/* SCREENSHOT: /integrations/accounts/{id}/channels/new — the Trustpilot "Select your listings" page with the business listing and four location listings selected */}
     <Frame>
       <img src="/images/integrations/trustpilot/select-your-listings.png" alt="Select your listings page with the business listing and four location listings selected" width="600" />
     </Frame>
+
+    <Note>
+      Listings for your Trustpilot locations only show when your Trustpilot plan includes the Location Reviews add-on. With the Location Reviews add-on, Trustpilot collects reviews for each of your individual locations. Without the Location Reviews add-on, Feedelity shows only the listing with your business name, and all your reviews arrive in the listing with your business name. To add the Location Reviews add-on to your Trustpilot plan, contact Trustpilot.
+    </Note>
   </Step>
   <Step title="Link your listings">
-    On **Link your listings**, pick a location for each listing and click **Finish**.
+    On **Link your listings**, pick the matching location in Feedelity for the listing of each Trustpilot location, then click **Finish**. From then on, Feedelity automatically places every review of a Trustpilot location under the linked location in Feedelity, so you can filter your inbox and dashboards by location.
 
     {/* SCREENSHOT: /integrations/accounts/{id}/channels/link — the Trustpilot "Link your listings" page with a location picker next to each listing */}
     <Frame>
       <img src="/images/integrations/trustpilot/link-your-listings.png" alt="Link your listings page with a location picker next to each listing" width="600" />
     </Frame>
 
-    Leave the listing with only your business name without a location, because its reviews belong to no single location. Feedelity then asks **Finish with unlinked channels?**. Click **Finish anyway**.
+    Leave the listing with your business name without a location, because the reviews in the listing with your business name belong to no single location. Feedelity then asks **Finish with unlinked channels?**. Click **Finish anyway**.
   </Step>
 </Steps>
 
-If Feedelity can't connect, check these points:
-
-- The **API key** and **Secret** are copied completely, from the same application.
-- The **Business unit** is exactly the domain shown in that application, such as `yourbusiness.com`.
-- The **User ID** is the 24-character code from **My details**, not a name or an email address.
-
-To add a location later, open your Trustpilot integration under **Settings** > **Integrations** and click **Add channel**. You manage your locations in Trustpilot Business under **Settings** > **Public profile settings** > **Locations**.
+To add a Trustpilot location later, open your Trustpilot integration under **Settings** > **Integrations** and click **Add channel**. You manage your locations in Trustpilot Business under **Settings** > **Public profile settings** > **Locations**.
 
 ## What arrives in the inbox
 
@@ -108,18 +115,6 @@ To add a location later, open your Trustpilot integration under **Settings** > *
 
 Feedelity checks Trustpilot for new reviews once a day, during the night. A new review can therefore take up to a day to arrive.
 
-A review that a customer left for a location arrives in the listing of that location. If you didn't select that location in Feedelity, the review is not imported.
-
-## Reviews for your individual locations
-
-Trustpilot sells an optional add-on called Location Reviews. With the Location Reviews add-on, Trustpilot also collects reviews for each of your individual locations.
-
-Feedelity brings in each Trustpilot location as its own listing. After you link the listing of a Trustpilot location to a location in Feedelity, Feedelity automatically links every review of that Trustpilot location to the correct location in Feedelity.
-
-Without the Location Reviews add-on, all your reviews arrive in one listing for your whole business.
-
-To add the Location Reviews add-on to your Trustpilot plan, contact Trustpilot.
-
 ## Reply to Trustpilot reviews
 
 <Warning>
@@ -127,8 +122,22 @@ To add the Location Reviews add-on to your Trustpilot plan, contact Trustpilot.
 </Warning>
 
 - A reply is posted in the name of the Trustpilot user whose **User ID** you entered.
-- You can't edit a reply from Feedelity after you send it.
+- You can't edit a reply from Feedelity after you send the reply.
 - You can reply to many Trustpilot reviews at once with [Bulk Send](/inbox/bulk-actions).
+
+## If Feedelity can't connect
+
+Check the values you entered on **Connect Trustpilot**:
+
+- The **API key** and **Secret** are copied completely, from the same application.
+- The **Business unit** is exactly the domain shown in the Feedelity application in Trustpilot Business, such as `yourbusiness.com`.
+- The **User ID** is the 24-character code from **My details**, not a name or an email address.
+
+## If you can't reply
+
+When a reply to a Trustpilot review fails to send, the **User ID** you entered is probably wrong, or belongs to a Trustpilot user without access to your business on Trustpilot.
+
+Connect Trustpilot again with the correct **User ID**. Go to **Settings** > **Integrations**, click **Add integration**, choose **Trustpilot**, and fill in the same **Business unit**, **API key** and **Secret** together with the correct **User ID**. Feedelity updates your existing Trustpilot integration, so your reviews and your linked listings stay in place.
 
 ## How many API calls Feedelity makes
 
@@ -140,7 +149,7 @@ Each tier of the API module comes with a number of API calls per year:
 | Tier 2 | 1,000,000 |
 | Tier 3 | Unlimited |
 
-Feedelity keeps its number of calls low. It checks Trustpilot once a day, and it makes one call for every reply you send from Feedelity. This is what to expect per year:
+Feedelity keeps the number of API calls low. Feedelity checks Trustpilot once a day and makes one call for every reply you send from Feedelity. This is what to expect per year:
 
 | Your reviews per year | Daily checks | Replying to every review | Total calls per year |
 | --- | --- | --- | --- |
