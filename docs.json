@@ -57,6 +57,7 @@
               "integrations/opentable",
               "integrations/outlook",
               "integrations/tripadvisor",
+              "integrations/trustpilot",
               "integrations/uber-eats",
               "integrations/zenchef"
             ]
