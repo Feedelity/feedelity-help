@@ -6,37 +6,14 @@ description: "Connect Trustpilot with an API application from your own Trustpilo
 
 Connect Trustpilot to bring your Trustpilot reviews into the Feedelity inbox. You can reply to them from Feedelity, and every reply is posted publicly on Trustpilot.
 
-## What you need in Trustpilot
+## Prerequisites
 
-Feedelity connects through an API application that you create in your own Trustpilot Business account. Check these three things first:
+Your Trustpilot Business account needs the following:
 
-- **The API module.** This is Trustpilot's plan for API access. Any tier works: Tier 1, Tier 2 or Tier 3. The Enterprise plan includes Tier 1. On other plans, Trustpilot sells the API module as an add-on. Without it, **APIs** doesn't show under **Integrations** > **Developers**.
-- **The Location Reviews add-on**, which is optional. With it, a review that a customer leaves for one of your locations is linked to the matching location in Feedelity, so you can filter your inbox and dashboards by location. Without it, Feedelity still brings in all your reviews, in one channel for your whole business.
-- **Access to Integrations > Developers** in Trustpilot Business. If you don't see it, ask an admin of your Trustpilot account.
+- **API Access.** Your Trustpilot plan must include the API module. Any tier of the API module works. The Enterprise plan includes Tier 1 of the API module. On other plans, the API module is an add-on.
+- **Developer Access.** Your Trustpilot user must have access to **Integrations** > **Developers** in Trustpilot Business. If **Developers** is missing from the **Integrations** menu, ask an admin of your Trustpilot account for access.
 
-To add the API module or the Location Reviews add-on to your plan, contact Trustpilot.
-
-### How many API calls Feedelity makes
-
-Each tier of the API module comes with a number of API calls per year:
-
-| Tier | API calls per year |
-| --- | --- |
-| Tier 1 | 200,000 |
-| Tier 2 | 1,000,000 |
-| Tier 3 | Unlimited |
-
-Feedelity keeps its number of calls low. It checks Trustpilot once a day, and it makes one call for every reply you send from Feedelity. This is what to expect per year:
-
-| Your reviews per year | Daily checks | Replying to every review | Total calls per year |
-| --- | --- | --- | --- |
-| 1,000 | 800 | 1,000 | 1,800 |
-| 5,000 | 800 | 5,000 | 5,800 |
-| 10,000 | 1,200 | 10,000 | 11,200 |
-| 50,000 | 4,100 | 50,000 | 54,100 |
-| 100,000 | 7,700 | 100,000 | 107,700 |
-
-Tier 1 is enough for most businesses. Other tools that use your Trustpilot API share the same number of calls, such as review widgets on your website. You can follow your usage in Trustpilot Business on the **Usage** tab of the **Trustpilot APIs** page.
+To add the API module to your Trustpilot plan, contact Trustpilot.
 
 ## Connect Trustpilot
 
@@ -86,23 +63,34 @@ You first collect four values in Trustpilot Business: your **Business unit**, **
   </Step>
   <Step title="Enter your details">
     On **Connect Trustpilot**, fill in **Business unit**, **API key**, **Secret** and **User ID**, then click **Continue**.
+
+    {/* SCREENSHOT: /settings/integrations — the "Connect Trustpilot" dialog with the Business unit, API key, Secret and User ID fields, opened with Add integration > Trustpilot */}
+    <Frame>
+      <img src="/images/integrations/trustpilot/connect-trustpilot.png" alt="Connect Trustpilot form with the Business unit, API key, Secret and User ID fields" width="456" />
+    </Frame>
   </Step>
   <Step title="Select your listings">
     On **Select your listings**, select the listings you want and click **Continue**.
 
     - The listing with only your business name receives the reviews that customers leave without choosing a location.
     - Every other listing is one of your Trustpilot locations. It is named after your business and the location, for example `Your business - Antwerp`.
+
+    {/* SCREENSHOT: /integrations/accounts/{id}/channels/new — the Trustpilot "Select your listings" page with the business listing and four location listings selected */}
+    <Frame>
+      <img src="/images/integrations/trustpilot/select-your-listings.png" alt="Select your listings page with the business listing and four location listings selected" width="600" />
+    </Frame>
   </Step>
   <Step title="Link your listings">
     On **Link your listings**, pick a location for each listing and click **Finish**.
 
+    {/* SCREENSHOT: /integrations/accounts/{id}/channels/link — the Trustpilot "Link your listings" page with a location picker next to each listing */}
+    <Frame>
+      <img src="/images/integrations/trustpilot/link-your-listings.png" alt="Link your listings page with a location picker next to each listing" width="600" />
+    </Frame>
+
     Leave the listing with only your business name without a location, because its reviews belong to no single location. Feedelity then asks **Finish with unlinked channels?**. Click **Finish anyway**.
   </Step>
 </Steps>
-
-{/* SCREENSHOT: /integrations/accounts/new/15 — the "Connect Trustpilot" form with the Business unit, API key, Secret and User ID fields */}
-
-{/* SCREENSHOT: /integrations/accounts/{id}/channels/new — the Trustpilot "Select your listings" page with the business listing and two location listings */}
 
 If Feedelity can't connect, check these points:
 
@@ -122,6 +110,16 @@ Feedelity checks Trustpilot for new reviews once a day, during the night. A new 
 
 A review that a customer left for a location arrives in the listing of that location. If you didn't select that location in Feedelity, the review is not imported.
 
+## Reviews for your individual locations
+
+Trustpilot sells an optional add-on called Location Reviews. With the Location Reviews add-on, Trustpilot also collects reviews for each of your individual locations.
+
+Feedelity brings in each Trustpilot location as its own listing. After you link the listing of a Trustpilot location to a location in Feedelity, Feedelity automatically links every review of that Trustpilot location to the correct location in Feedelity.
+
+Without the Location Reviews add-on, all your reviews arrive in one listing for your whole business.
+
+To add the Location Reviews add-on to your Trustpilot plan, contact Trustpilot.
+
 ## Reply to Trustpilot reviews
 
 <Warning>
@@ -131,3 +129,25 @@ A review that a customer left for a location arrives in the listing of that loca
 - A reply is posted in the name of the Trustpilot user whose **User ID** you entered.
 - You can't edit a reply from Feedelity after you send it.
 - You can reply to many Trustpilot reviews at once with [Bulk Send](/inbox/bulk-actions).
+
+## How many API calls Feedelity makes
+
+Each tier of the API module comes with a number of API calls per year:
+
+| Tier | API calls per year |
+| --- | --- |
+| Tier 1 | 200,000 |
+| Tier 2 | 1,000,000 |
+| Tier 3 | Unlimited |
+
+Feedelity keeps its number of calls low. It checks Trustpilot once a day, and it makes one call for every reply you send from Feedelity. This is what to expect per year:
+
+| Your reviews per year | Daily checks | Replying to every review | Total calls per year |
+| --- | --- | --- | --- |
+| 1,000 | 800 | 1,000 | 1,800 |
+| 5,000 | 800 | 5,000 | 5,800 |
+| 10,000 | 1,200 | 10,000 | 11,200 |
+| 50,000 | 4,100 | 50,000 | 54,100 |
+| 100,000 | 7,700 | 100,000 | 107,700 |
+
+Tier 1 is enough for most businesses. Other tools that use your Trustpilot API share the same number of calls, such as review widgets on your website. You can follow your usage in Trustpilot Business on the **Usage** tab of the **Trustpilot APIs** page.
