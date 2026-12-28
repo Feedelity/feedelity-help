@@ -85,12 +85,10 @@ curl "https://api.feedelity.io/v1/cases?after=2025-01-15T00:00:00Z&limit=50" \
       "tags": [
         {
           "id": "9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b",
-          "message_id": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
           "sentiment": "negative"
         },
         {
           "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-          "message_id": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
           "sentiment": "positive"
         }
       ],
@@ -138,7 +136,6 @@ curl "https://api.feedelity.io/v1/cases?after=2025-01-15T00:00:00Z&limit=50" \
 | Field | Type | Description |
 | --- | --- | --- |
 | `id` | UUID | The tag ID. Matches `id` from [`GET /v1/tags`](#list-tags). |
-| `message_id` | UUID or null | The message the tag was detected in. `null` for tags added by hand. |
 | `sentiment` | string | `positive`, `neutral`, or `negative`. |
 
 ### Pagination
